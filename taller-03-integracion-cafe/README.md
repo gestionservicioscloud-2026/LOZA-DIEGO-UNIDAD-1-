@@ -99,7 +99,7 @@ Utilizaría Amazon SNS para recibir y distribuir los mensajes a las aplicaciones
 - [x] Respondí todas las preguntas de las partes 1 a 4.
 - [x] Mis capturas muestran mi usuario y mi puerto, y no muestran contraseñas.
 - [x] Hice al menos 5 commits etiquetados con el nombre de la carpeta.
-- [ ] La revisión automática de Actions aparece en verde.
+- [x] La revisión automática de Actions aparece en verde.
 
 ## Referencias
 
