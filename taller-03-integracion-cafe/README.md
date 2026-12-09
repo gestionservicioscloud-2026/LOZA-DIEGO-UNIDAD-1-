@@ -41,3 +41,26 @@ La bodega visualiza 35 unidades de pan, debido a que inicialmente tenía 40 y la
 ### Evidencia
 
 ![Base de datos compartida](evidencias/02-sqlite.png)
+
+---
+
+## Parte 3 — Invocación remota: la API del menú
+
+### a) ¿Qué código HTTP devolvió cada consulta y qué significa cada uno?
+
+| Consulta | Código | Significado |
+|---|---|---|
+| menu.json | 200 | La solicitud fue exitosa y se obtuvo el menú. |
+| precios.json | 404 | El archivo solicitado no existe en el servidor. |
+| menu.json con el servidor apagado | 7 | Código de salida de curl que indica que no se pudo establecer la conexión. |
+
+### b) ¿Qué le pasa a la app móvil cuando la API está apagada y qué servicio de AWS usarías para publicar esta API?
+
+Cuando la API está apagada, la aplicación móvil no puede consultar el menú ni obtener los precios actualizados. Esto ocurre porque la comunicación es síncrona y depende de la disponibilidad del servidor.
+
+Utilizaría Amazon API Gateway para publicar y administrar la API, junto con AWS Lambda para procesar las solicitudes.
+
+### Evidencia
+
+![API del menú](evidencias/03-api.png)
+
