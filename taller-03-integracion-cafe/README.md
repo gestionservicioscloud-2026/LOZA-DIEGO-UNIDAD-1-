@@ -24,3 +24,20 @@ El resultado del cálculo sería incorrecto porque el comando awk utiliza posici
 ### Evidencia
 
 ![Transferencia de archivos](evidencias/01-ventas.png)
+
+---
+
+## Parte 2 — Base de datos compartida: caja y bodega
+
+### a) ¿Cuánto pan ve la bodega después de la venta y cuánto tardó en enterarse?
+
+La bodega visualiza 35 unidades de pan, debido a que inicialmente tenía 40 y la caja registró una venta de cinco sanduches. La actualización estuvo disponible inmediatamente después de confirmar la transacción, sin necesidad de transferir archivos.
+
+### b) Una ventaja y un riesgo concreto de este estilo para Café Nube.
+
+- **Ventaja:** La caja y la bodega pueden consultar información actualizada del inventario utilizando una misma base de datos.
+- **Riesgo:** Existe un alto acoplamiento entre las aplicaciones. Si la caja cambia el nombre de la columna cantidad, las consultas de la bodega podrían dejar de funcionar.
+
+### Evidencia
+
+![Base de datos compartida](evidencias/02-sqlite.png)
