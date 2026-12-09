@@ -64,3 +64,23 @@ Utilizaría Amazon API Gateway para publicar y administrar la API, junto con AWS
 
 ![API del menú](evidencias/03-api.png)
 
+---
+
+## Parte 4 — Mensajería: pedidos para cocina y caja
+
+### a) ¿Por qué la app móvil no tuvo que esperar a que la cocina estuviera atendiendo?
+
+Porque la comunicación mediante colas es asíncrona. La aplicación móvil puede enviar los pedidos sin esperar una respuesta inmediata de la cocina. Los mensajes permanecen almacenados hasta que puedan ser procesados.
+
+### b) ¿Qué pasa con los pedidos de la caja si la cocina se cae?
+
+Los pedidos de la caja no se ven afectados, debido a que cada aplicación dispone de su propia cola. La caja puede continuar trabajando mientras los pedidos de cocina permanecen pendientes hasta que esta vuelva a funcionar.
+
+### c) ¿Qué servicios de AWS harían el papel de entrada y de las dos colas?
+
+Utilizaría Amazon SNS para recibir y distribuir los mensajes a las aplicaciones suscritas y Amazon SQS para almacenar los pedidos en dos colas independientes, una para cocina y otra para caja.
+
+### Evidencia
+
+![Mensajería y colas](evidencias/04-colas.png)
+
