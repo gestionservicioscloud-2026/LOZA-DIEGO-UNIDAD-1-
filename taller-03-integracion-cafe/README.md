@@ -84,3 +84,24 @@ Utilizaría Amazon SNS para recibir y distribuir los mensajes a las aplicaciones
 
 ![Mensajería y colas](evidencias/04-colas.png)
 
+---
+
+## Parte 5 — Recomendación al dueño
+
+| Necesidad de Café Nube | Estilo recomendado | Justificación | Servicio de AWS |
+|---|---|---|---|
+| Antes de cobrar, la caja debe confirmar al instante si queda pan. | Invocación remota (API) | Permite obtener información actualizada en tiempo real mediante una comunicación síncrona, sin acceder directamente a la base de datos de la bodega. | Amazon API Gateway y AWS Lambda |
+| Al cierre del día, contabilidad recibe todas las ventas. | Transferencia de archivos | No requiere información en tiempo real y permite utilizar un formato CSV acordado entre las aplicaciones, reduciendo el acoplamiento. | Amazon S3 |
+| Un pedido de la app móvil debe avisar a cocina, caja y al programa de puntos, aunque alguno esté caído. | Mensajería | La comunicación asíncrona y el bajo acoplamiento permiten que cada aplicación procese sus mensajes de manera independiente. | Amazon SNS y Amazon SQS |
+
+## Autoevaluación
+
+- [x] Respondí todas las preguntas de las partes 1 a 4.
+- [ ] Mis capturas muestran mi usuario y mi puerto, y no muestran contraseñas.
+- [ ] Hice al menos 5 commits etiquetados con el nombre de la carpeta.
+- [ ] La revisión automática de Actions aparece en verde.
+
+## Referencias
+
+- OpenAI. (2026). ChatGPT. Herramienta de apoyo para la comprensión de conceptos, comandos y redacción del taller. https://chatgpt.com/
+- Material de la asignatura Gestión de Servicios Cloud, Unidad 3, Tema 2.1: Tipos de integración.
